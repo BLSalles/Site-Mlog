@@ -3,87 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>M'log - Soluções Logísticas</title>
+    <title>M'log - Consultoria</title>
 
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 
 <body>
 
-<header>
-    <div class="container header-container">
-        <img src="img/logo.jpeg" alt="M'log Logo" class="logo">
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
 
-        <nav id="menu">
-            <a href="#home">Início</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#contato">Contato</a>
-        </nav>
+        <a class="navbar-brand" href="#">
+            <img src="img/logo.jpeg" class="logo">
+        </a>
 
-        <div class="menu-mobile" onclick="toggleMenu()">
-            <i class="fa fa-bars"></i>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
         </div>
+
     </div>
-</header>
+</nav>
 
-<section id="home" class="hero">
-    <h1>Soluções Inteligentes em Logística</h1>
-    <p>Tecnologia e eficiência para o seu negócio</p>
-    <a href="#contato" class="btn">Entrar em Contato</a>
-</section>
+<!-- HERO COM IMAGEM -->
+<section id="inicio" class="hero">
+    <div class="overlay"></div>
 
-<section id="servicos" class="servicos">
-    <h2>Nossos Serviços</h2>
+    <div class="container text-center hero-content">
+        <h1>Consultoria Inteligente em Logística e Engenharia</h1>
+        <p>Soluções modernas para otimizar sua operação</p>
 
-    <div class="cards">
-        <div class="card">
-            <i class="fa fa-truck"></i>
-            <h3>Transporte</h3>
-            <p>Gestão completa de transporte com agilidade e segurança.</p>
-        </div>
-
-        <div class="card">
-            <i class="fa fa-box"></i>
-            <h3>Armazenagem</h3>
-            <p>Soluções inteligentes para controle de estoque.</p>
-        </div>
-
-        <div class="card">
-            <i class="fa fa-chart-line"></i>
-            <h3>Consultoria</h3>
-            <p>Melhoria contínua dos processos logísticos.</p>
-        </div>
+        <button class="btn-orcamento" data-bs-toggle="modal" data-bs-target="#orcamentoModal">
+            Solicitar Orçamento
+        </button>
     </div>
 </section>
 
-<section id="contato" class="contato">
-    <h2>Contato</h2>
+<!-- SERVIÇOS -->
+<section id="servicos" class="py-5">
+<div class="container text-center">
 
-    <div class="info">
-        <p>
-            <i class="fa fa-map-marker"></i>
-            Av. Paulista, 1471 - Bela Vista, São Paulo  
-            Conj. 511 - CP 24382
-        </p>
+    <h2 class="mb-5">Nossos Serviços</h2>
 
-        <p>
-            <i class="fa fa-phone"></i> (11) 98638-9963
-        </p>
+    <div class="row d-flex align-items-stretch">
+
+        <div class="col-md-4 mb-4 d-flex">
+            <div class="card-servico w-100">
+                <i class="bi bi-truck fs-1"></i>
+                <h5 class="mt-2">Logística</h5>
+                <p>Gestão e otimização de processos logísticos</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4 d-flex">
+            <div class="card-servico w-100">
+                <i class="bi bi-building fs-1"></i>
+                <h5 class="mt-2">Construção Civil</h5>
+                <p>Planejamento e consultoria técnica</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4 d-flex">
+            <div class="card-servico w-100">
+                <i class="bi bi-graph-up fs-1"></i>
+                <h5 class="mt-2">Consultoria</h5>
+                <p>Análises estratégicas e melhorias</p>
+            </div>
+        </div>
+
     </div>
+</div>
 </section>
 
-<footer>
-    <p>© 2025 M'log - Todos os direitos reservados</p>
+<!-- RODAPÉ -->
+<footer id="contato" class="text-center p-4">
+    <p>
+        Av. Paulista, 1471 - Bela Vista, São Paulo - Conj. 511 - CP 24382
+    </p>
+
+    <p>Telefone: (11) 98638-9963</p>
+
+    <a href="https://wa.me/5511986389963" class="whatsapp-float" target="_blank">
+        <i class="bi bi-whatsapp"></i>
+    </a>
 </footer>
 
-<a 
-  href="https://wa.me/5511986389963" 
-  class="whatsapp-float" 
-  target="_blank">
-  <i class="fa-brands fa-whatsapp"></i>
-</a>
+<!-- MODAL DE ORÇAMENTO -->
+<div class="modal fade" id="orcamentoModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
 
+            <div class="modal-header">
+                <h5>Solicitar Orçamento</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="formOrcamento">
+
+                    <input class="form-control mb-2" placeholder="Nome" id="nome" required>
+                    <input class="form-control mb-2" placeholder="E-mail" id="email" required>
+                    <input class="form-control mb-2" placeholder="Telefone" id="telefone" required>
+
+                    <textarea class="form-control mb-2" placeholder="Descreva sua necessidade" id="mensagem" required></textarea>
+
+                    <button class="btn btn-enviar w-100">
+                        Enviar
+                    </button>
+
+                    <div id="status" class="text-center mt-2"></div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 
 </body>

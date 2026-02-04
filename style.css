@@ -1,183 +1,132 @@
 :root {
-    --azul: #0a133e;
+    --azul: #09123d;
     --laranja: #ff6008;
     --branco: #fffeff;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
 body {
-    background: var(--branco);
+    font-family: Arial;
+    padding-top: 80px;
 }
 
-/* HEADER */
-
-header {
+/* NAVBAR */
+.navbar {
     background: var(--azul);
-    padding: 15px;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 1000;
 }
 
-.header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-}
-
-.logo {
-    height: 50px;
-}
-
-nav a {
-    color: var(--branco);
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: bold;
-}
-
-.menu-mobile {
-    display: none;
-    color: white;
-    font-size: 28px;
-    cursor: pointer;
+.nav-link {
+    color: white !important;
 }
 
 /* HERO */
-
 .hero {
-    background: linear-gradient(45deg, var(--azul), #0f1c5e);
-    color: var(--branco);
-    text-align: center;
-    padding: 160px 20px 100px;
-}
+    background: url('img/banner.jpg') no-repeat center center;
+    background-size: cover;
 
-.hero h1 {
-    font-size: 36px;
-}
+    height: 90vh;
+    min-height: 500px;
 
-.btn {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 12px 30px;
-    background: var(--laranja);
-    color: var(--branco);
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-/* SERVIÇOS */
-
-.servicos {
-    padding: 60px 20px;
-    text-align: center;
-}
-
-.servicos h2 {
-    color: var(--azul);
-}
-
-.cards {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 30px;
+
+    position: relative;
+    color: white;
 }
 
-.card {
-    background: var(--branco);
-    padding: 20px;
-    width: 280px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(9,18,61,0.75);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-orcamento {
+    background: var(--laranja);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 18px;
     transition: 0.3s;
-    border-top: 4px solid var(--laranja);
 }
 
-.card:hover {
-    transform: translateY(-10px);
+.btn-orcamento:hover {
+    transform: scale(1.05);
 }
 
-.card i {
-    font-size: 40px;
-    color: var(--laranja);
-    margin-bottom: 10px;
-}
 
-/* CONTATO */
-
-.contato {
-    padding: 60px 20px;
-    text-align: center;
-    background: #f2f2f2;
-}
-
-.contato h2 {
-    color: var(--azul);
-}
-
-/* FOOTER */
-
-footer {
-    text-align: center;
-    padding: 20px;
+.card-servico:hover {
     background: var(--azul);
-    color: var(--branco);
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* BOTÕES */
+.btn-enviar {
+    background: var(--laranja);
+    color: white;
 }
 
 /* WHATSAPP */
-
 .whatsapp-float {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: #25d366;
+
+    background: #25D366;
     color: white;
-    padding: 15px;
+
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border-radius: 50%;
-    font-size: 30px;
+
+    font-size: 28px;
+}
+.navbar {
+    background: var(--azul);
+    padding: 10px 0;
 }
 
-/* RESPONSIVO */
+.logo {
+    height: 60px;
+}
+
+.navbar-toggler {
+    background: white;
+}
+.card-servico {
+    border: 2px solid var(--azul);
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+
+    height: 100%;
+    min-height: 240px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
 @media (max-width: 768px) {
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: var(--azul);
-        flex-direction: column;
-        text-align: center;
+    .hero {
+        height: 70vh;
     }
 
-    nav a {
-        display: block;
-        margin: 10px 0;
-    }
-
-    .menu-mobile {
-        display: block;
-    }
-
-    .cards {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .hero h1 {
-        font-size: 28px;
+    .logo {
+        height: 45px;
     }
 }
+
